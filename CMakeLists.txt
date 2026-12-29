@@ -1,57 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
-project(DualDissonance VERSION 0.1.0)
-
+project(FEETJOB VERSION 1.0.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 include(FetchContent)
-FetchContent_Declare(
-    JUCE
-    GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-    GIT_TAG 8.0.6
-)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
-
-juce_add_plugin(DualDissonance
-    COMPANY_NAME "Dual Dissonance"
-    BUNDLE_ID com.dualdissonance.plugin
-    PLUGIN_MANUFACTURER_CODE DDis
-    PLUGIN_CODE DDis
-    FORMATS VST3
-    PRODUCT_NAME "DUAL DISSONANCE"
-    IS_SYNTH FALSE
-    NEEDS_MIDI_INPUT FALSE
-    NEEDS_MIDI_OUTPUT FALSE
-    IS_MIDI_EFFECT FALSE
-    COPY_PLUGIN_AFTER_BUILD FALSE
-)
-
-juce_generate_juce_header(DualDissonance)
-
-juce_add_binary_data(DualDissonanceAssets
-    SOURCES Resources/background.png
-)
-
-target_sources(DualDissonance PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginProcessor.h
-    Source/PluginEditor.cpp
-    Source/PluginEditor.h
-)
-
-target_compile_definitions(DualDissonance PUBLIC
-    JUCE_WEB_BROWSER=0
-    JUCE_USE_CURL=0
-    JUCE_VST3_CAN_REPLACE_VST2=0
-)
-
-target_link_libraries(DualDissonance PRIVATE
-    juce::juce_audio_utils
-    juce::juce_audio_processors
-    juce::juce_gui_extra
-    DualDissonanceAssets
-    PUBLIC
-    juce::juce_recommended_config_flags
-    juce::juce_recommended_lto_flags
-    juce::juce_recommended_warning_flags
-)
+juce_add_plugin(FEETJOB PLUGIN_MANUFACTURER_CODE Ftjb PLUGIN_CODE Feet FORMATS VST3 PRODUCT_NAME "FEETJOB" COMPANY_NAME "FEETJOB")
+juce_add_binary_data(Assets SOURCES assets/bg.png assets/foot.png assets/cheese.png)
+target_sources(FEETJOB PRIVATE Source/Plugin.cpp)
+target_compile_definitions(FEETJOB PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(FEETJOB PRIVATE Assets juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
